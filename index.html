@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday 💗</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#ff9ecf,#ff6fb7,#ff4fa3);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+padding:20px;
+}
+
+/* card */
+
+.card{
+position:relative;
+z-index:2;
+width:100%;
+max-width:420px;
+background:rgba(255,255,255,0.15);
+padding:clamp(20px,4vw,30px);
+border-radius:25px;
+backdrop-filter:blur(12px);
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,0.25);
+margin:auto;
+}
+
+/* title */
+
+h1{
+font-size:clamp(18px,4vw,24px);
+text-shadow:0 0 20px white;
+line-height:1.4;
+}
+
+/* input */
+
+input{
+width:100%;
+max-width:260px;
+padding:12px;
+border:none;
+border-radius:20px;
+margin-top:20px;
+outline:none;
+font-size:16px;
+text-align:center;
+}
+
+/* button */
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff3d8e;
+font-weight:bold;
+margin-top:15px;
+cursor:pointer;
+transition:0.3s;
+font-size:15px;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+/* message */
+
+.message{
+display:none;
+margin-top:20px;
+animation:fade 1.3s forwards;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* text */
+
+#text{
+font-size:clamp(18px,5vw,22px);
+line-height:1.7;
+word-wrap:break-word;
+}
+
+/* image */
+
+img{
+width:100%;
+max-width:220px;
+height:auto;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 15px 35px rgba(0,0,0,0.4);
+}
+
+/* hearts */
+
+.heart{
+position:fixed;
+bottom:-30px;
+font-size:22px;
+animation:float 6s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) scale(1.5);
+opacity:0;
+}
+
+}
+
+/* mobile */
+
+@media (max-width:600px){
+
+.card{
+padding:20px;
+}
+
+img{
+max-width:180px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Дэлхийн хамгийн хөөрхөн охины нэрийг бич</h1>
+
+<div id="inputBox">
+
+<input id="name" placeholder="Нэрээ бич">
+
+<br>
+
+<button onclick="check()">Илгээх</button>
+
+</div>
+
+<div id="result" class="message">
+
+<h2 id="text"></h2>
+
+<img src="photo.jpg">
+
+</div>
+
+</div>
+
+<script>
+
+function check(){
+
+let name=document.getElementById("name").value.trim().toLowerCase()
+
+let result=document.getElementById("result")
+
+document.getElementById("inputBox").style.display="none"
+result.style.display="block"
+
+if(name==="enkhjin"){
+
+document.getElementById("text").innerHTML=
+"Тийм ээ 💗 Дэлхийн хамгийн хөөрхөн нь Enkhjin <br><br> 🎂 Төрсөн өдрийн мэнд хүргэе! 💖"
+
+}else{
+
+document.getElementById("text").innerHTML=
+"Буруу 😌 Хамгийн хөөрхөн нь Enkhjin шүү 💖"
+
+}
+
+}
+
+/* hearts animation */
+
+setInterval(()=>{
+
+let heart=document.createElement("div")
+
+heart.className="heart"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),6000)
+
+},300)
+
+</script>
+
+</body>
+</html>
+
+
+
+
